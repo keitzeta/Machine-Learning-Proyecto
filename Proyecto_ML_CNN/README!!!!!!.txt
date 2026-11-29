@@ -1,7 +1,7 @@
 En el drive vienen incluidos el archivo el notebook del proyecto y una carpeta que contiene la información de la simulación.
 
 La carpeta SIMULACION_OOPAO contiene los archivos .py con los que se generaron los datos y un archivo ejecutable .ipynb que toma todos los .py para correrlos en colab (esto no es necesario de hacer).
-Dentro de la carpeta data_dataset se encuentran los archivos que fueron generados y que el ProyectoML.ipynb lee para entrenar sus modelos.
+En los releases de este repositorio se encuentran los archivos que fueron generados y que el ProyectoML.ipynb lee para entrenar sus modelos.
 
 PARA EL PROYECTO:
 El notebook central que contiene el trabajo es ProyectoML.ipynb. Este archivo toma los datos que vienen en 'train.npz', 'val.npz', 'test.npz', 'test_ood.npz' y 'base_kl_B_pupila.npy' para realizar el entrenamiento y aplicación del modelo generado con una red neuronal convolucional. El código viene adaptado para poder encontrar los datos dentro de la carpeta, por lo que lo único necesario sería modificar la ruta de DATA_DIR en google drive en la primera celda de ProyectoML.ipynb. Ojo, esta celda se modifica si se agrega el trabajo en otra carpeta de Google drive, por lo que de no ser el caso se debe mantener la ubicación, esencialmente sin modificar 'SIMULACION_OOPAO/data_dataset' que es donde se encuentran los datos de entrenamiento.
