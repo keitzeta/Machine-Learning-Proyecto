@@ -1,0 +1,12 @@
+En el drive vienen incluidos el archivo el notebook del proyecto y una carpeta que contiene la información de la simulación.
+
+La carpeta SIMULACION_OOPAO contiene los archivos .py con los que se generaron los datos y un archivo ejecutable .ipynb que toma todos los .py para correrlos en colab (esto no es necesario de hacer).
+Dentro de la carpeta data_dataset se encuentran los archivos que fueron generados y que el ProyectoML.ipynb lee para entrenar sus modelos.
+
+PARA EL PROYECTO:
+El notebook central que contiene el trabajo es ProyectoML.ipynb. Este archivo toma los datos que vienen en 'train.npz', 'val.npz', 'test.npz', 'test_ood.npz' y 'base_kl_B_pupila.npy' para realizar el entrenamiento y aplicación del modelo generado con una red neuronal convolucional. El código viene adaptado para poder encontrar los datos dentro de la carpeta, por lo que lo único necesario sería modificar la ruta de DATA_DIR en google drive en la primera celda de ProyectoML.ipynb. Ojo, esta celda se modifica si se agrega el trabajo en otra carpeta de Google drive, por lo que de no ser el caso se debe mantener la ubicación, esencialmente sin modificar 'SIMULACION_OOPAO/data_dataset' que es donde se encuentran los datos de entrenamiento.
+
+LA GENERACIÓN DE DATOS Y OTROS (esto se puede ignorar):
+Los datos fueron generados a través de una simulación en OOPAO, cuyo archivo se integró también a la carpeta como prueba, con el nombre de generar_dataset.py. Para la definición del sistema en el cual se simularía, se creó otro archivo llamado parametros_vlt_pywfs.py, que contiene todos los parámetros para los elementos definidos en el archivo que genera los datos. Además, junto con los datos ya mencionados, el generador de dataset también incluye un archivo más llamado 'base_kl_M2C.npy', el cual no es relevante en este momento para el trabajo, sino que para aplicaciones futuras en un sistema cerrado.
+Por último, desde OOPAO también se creó el archivo baseline_lineal.py el cual nos entrega un baseline/benchmark lineal con ganancia (que es uno de los métodos que se aplica actualmente en telescopios que utilizan un sensor piramidal, aunque con modulación distinta de cero) para comparar con los resultados obtenidos con la red neuronal. Este se hizo desde OOPAO porque en el archivo .ipynb se entrena ya un Random Forest como modelo comparativo, así que la integración de este baseline viene por curiosidad mía.
+
